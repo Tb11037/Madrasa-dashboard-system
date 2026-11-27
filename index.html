@@ -230,6 +230,16 @@ body.locked #gate{display:flex}
 <div id="gateMsg"></div>
 <p class="gate-note">رجسٹریشن کوڈ فیس ادا کرنے پر دیا جاتا ہے۔<br>فیس: 700 روپے ماہانہ — Easypaisa نمبر <b>03460909446</b> (Muhammad Tayyab) پر بھیجیں، پھر اسکرین شاٹ ان نمبروں میں سے کسی ایک پر واٹس ایپ کریں: <b>03322349724</b> یا <b>03460909446</b>، اور کوڈ حاصل کریں۔</p>
 <p class="gate-credit">تیار کردہ: محمد طیب بلوچ</p>
+<div style="border-top:1px dashed #dcdcd4;margin-top:16px;padding-top:14px">
+<h2 style="font-size:18px;color:#0e6b4f;margin:0 0 8px">رجسٹریشن کوڈ نہیں ہے؟ درخواست بھیجیں</h2>
+<p style="color:#6b6b64;font-size:14px;line-height:1.9;margin:0 0 10px">اپنا نام اور مدرسے کا نام لکھیں — درخواست سیدھی ایڈمن کے واٹس ایپ پر پہنچ جائے گی، اور ایڈمن آپ کو رجسٹریشن کوڈ دے گا۔</p>
+<form id="requestForm">
+<input id="reqName" type="text" placeholder="آپ کا نام" autocomplete="off">
+<input id="reqMadrasa" type="text" placeholder="مدرسے کا نام" autocomplete="off">
+<input id="reqPhone" type="text" placeholder="آپ کا واٹس ایپ نمبر (اختیاری)" autocomplete="off">
+<button class="btn-main" type="submit">واٹس ایپ پر درخواست بھیجیں</button>
+</form>
+</div>
 <p class="gate-demo-note">ڈیمو ورژن: ڈیٹا اسی براؤزر میں محفوظ ہوتا ہے۔</p>
 </div></div>
 <div class="app" id="app"></div>
@@ -1030,6 +1040,15 @@ var TENANTS_KEY = "madrasa_demo_tenants_v1";
 var SESSION_KEY = "madrasa_demo_session";
 var DATA_PREFIX = "madrasa_demo_data_";
 var DEMO_CODES = ["DEMO-1234"];
+var ADMIN_WHATSAPP = "923322349724";
+var TRIAL_DAYS = 30;
+var TRIAL_MS = TRIAL_DAYS * 24 * 60 * 60 * 1000;
+var LOCK_MSG = "آپ کی 30 دن کی آزمائشی مدت ختم ہو گئی ہے۔ آپ کا ریکارڈ محفوظ ہے، لیکن دوبارہ استعمال کے لیے فیس ادا کرنا ہوگی۔ فیس: 700 روپے ماہانہ — Easypaisa نمبر 03460909446 (Muhammad Tayyab)۔ اسکرین شاٹ 03322349724 یا 03460909446 پر واٹس ایپ کریں، پھر ایڈمن سے رابطہ کریں۔";
+function trialExpired(t){
+  if(!t || !t.createdAt) return false;
+  var ms = Date.now() - new Date(t.createdAt).getTime();
+  return ms > TRIAL_MS;
+}
 
 function hashStr(s){
   var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
@@ -1080,6 +1099,12 @@ var me = null;
 if(sessionId){
   for(var i = 0; i < tenants.length; i++){ if(tenants[i].id === sessionId){ me = tenants[i]; break; } }
 }
+var expiredNotice = false;
+if(me && trialExpired(me)){
+  expiredNotice = true;
+  try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+  me = null;
+}
 if(me){
   document.body.classList.remove("locked");
   document.getElementById("tenantName").textContent = me.name;
@@ -1113,6 +1138,7 @@ if(me){
     }
     if(!found){ msg("اس نام سے کوئی مدرسہ رجسٹر نہیں ہے۔ پہلے رجسٹر کریں۔"); return; }
     if(found.passHash !== hashStr(found.norm + "::" + pass)){ msg("پاس ورڈ درست نہیں ہے۔"); return; }
+    if(trialExpired(found)){ msg(LOCK_MSG); return; }
     try{ localStorage.setItem(SESSION_KEY, found.id); }catch(e){}
     location.reload();
   };
@@ -1141,6 +1167,18 @@ if(me){
       localStorage.setItem(SESSION_KEY, t.id);
     }catch(e){}
     location.reload();
+  };
+  if(expiredNotice){ msg(LOCK_MSG); }
+  var requestForm = document.getElementById("requestForm");
+  requestForm.onsubmit = function(ev){
+    ev.preventDefault();
+    var name = normName(document.getElementById("reqName").value);
+    var madrasa = normName(document.getElementById("reqMadrasa").value);
+    var phone = normName(document.getElementById("reqPhone").value);
+    if(!name || !madrasa){ msg("اپنا نام اور مدرسے کا نام دونوں لکھیں۔"); return; }
+    var text = "السلام علیکم! مدرسہ نتیجہ سسٹم کے لیے رجسٹریشن کی درخواست ہے۔\nنام: " + name + "\nمدرسہ: " + madrasa + "\nواٹس ایپ نمبر: " + (phone || "—") + "\nبراہ کرم رجسٹریشن کوڈ عطا فرمائیں۔";
+    window.open("https://wa.me/" + ADMIN_WHATSAPP + "?text=" + encodeURIComponent(text), "_blank");
+    msg("واٹس ایپ کھل گیا ہے — پیغام بھیج دیں۔ ایڈمن آپ کو رجسٹریشن کوڈ دے گا۔");
   };
 }
 })();

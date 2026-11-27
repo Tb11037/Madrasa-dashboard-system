@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مدرسہ نتیجہ سسٹم</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Amiri:wght@400;700&family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&family=Aref+Ruqaa+Ink&family=Cairo:wght@400;700&family=Tajawal:wght@400;700&family=Harmattan:wght@400;700&family=Lateef:wght@400;700&family=Scheherazade+New:wght@400;700&family=Reem+Kufi:wght@400;700&family=Reem+Kufi+Fun:wght@400;700&family=Reem+Kufi+Ink&family=Markazi+Text:wght@400;700&family=El+Messiri:wght@400;700&family=Jomhuria&family=Rakkas&family=Lalezar&family=Katibeh&family=Marhey:wght@400;700&family=Mirza:wght@400;700&family=Baloo+Bhaijaan+2:wght@400;700&family=Gulzar&family=Mada:wght@400;700&family=Changa:wght@400;700&family=Almarai:wght@400;700&family=Alexandria:wght@400;700&family=Vibes&family=Qahiri&family=IBM+Plex+Sans+Arabic:wght@400;700&family=Readex+Pro:wght@400;700&display=swap">
+<style>
+:root{
+  --primary:#0e6b4f; --primary-dark:#094a37; --secondary:#c9a227;
+  --bg:#f3f4f1; --surface:#ffffff; --surface-2:#f8f8f6; --text:#1c1c1a; --muted:#6b6b64;
+  --border:#dcdcd4; --radius:14px; --shadow:0 2px 10px rgba(0,0,0,.07);
+  --danger:#b3261e; --ok:#1b8a4a;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root:not([data-theme="light"]) { }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15161a; --surface:#1e2024; --surface-2:#25272c; --text:#eee9df; --muted:#9a9a92; --border:#33353a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15161a; --surface:#1e2024; --surface-2:#25272c; --text:#eee9df; --muted:#9a9a92; --border:#33353a;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;}
+button{font-family:inherit; cursor:pointer;}
+input,select,textarea{font-family:inherit;}
+.app{max-width:1100px; margin:0 auto; padding:12px 12px 60px;}
+.topbar{
+  position:sticky; top:0; z-index:20; background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:#fff; padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px; margin:-12px -12px 14px;
+  display:flex; align-items:center; gap:10px; box-shadow:var(--shadow);
+}
+.topbar img{width:40px;height:40px;border-radius:8px;object-fit:cover;background:#fff;}
+.topbar .brand{flex:1; min-width:0;}
+.topbar .brand h1{font-size:17px; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.topbar .brand small{opacity:.85; font-size:11px;}
+.tabs{display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; margin-bottom:14px; -webkit-overflow-scrolling:touch;}
+.tabs::-webkit-scrollbar{height:4px;}
+.tab-btn{
+  border:1px solid var(--border); background:var(--surface); color:var(--text); padding:9px 14px;
+  border-radius:999px; font-size:13.5px; white-space:nowrap; flex:0 0 auto; transition:.15s;
+}
+.tab-btn.active{background:var(--primary); border-color:var(--primary); color:#fff; font-weight:600;}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:16px; margin-bottom:14px; box-shadow:var(--shadow);}
+.card h2{margin:0 0 4px; font-size:17px;}
+.card .sub{color:var(--muted); font-size:12.5px; margin-bottom:12px;}
+.grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+@media(max-width:520px){.grid{grid-template-columns:1fr;}}
+.field{display:flex; flex-direction:column; gap:5px; margin-bottom:10px;}
+.field label{font-size:12.5px; color:var(--muted);}
+.field input, .field select, .field textarea{
+  padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-size:14px; width:100%;
+}
+.field input[type=color]{padding:3px; height:42px;}
+.row{display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
+.btn{
+  border:none; border-radius:10px; padding:10px 16px; font-size:13.5px; font-weight:600; background:var(--primary); color:#fff;
+}
+.btn.secondary{background:var(--surface-2); color:var(--text); border:1px solid var(--border);}
+.btn.danger{background:var(--danger); color:#fff;}
+.btn.gold{background:var(--secondary); color:#1c1a08;}
+.btn.sm{padding:6px 10px; font-size:12px; border-radius:8px;}
+.btn:disabled{opacity:.5;}
+table{width:100%; border-collapse:collapse; font-size:13.5px;}
+th,td{padding:9px 8px; border:1px solid var(--border); text-align:center;}
+th{background:var(--surface-2);}
+.list-row{display:flex; align-items:center; gap:8px; padding:9px 4px; border-bottom:1px solid var(--border);}
+.list-row:last-child{border-bottom:none;}
+.list-row .name{flex:1; font-weight:600;}
+.list-row .meta{color:var(--muted); font-size:12px;}
+.empty{color:var(--muted); text-align:center; padding:22px 10px; font-size:13.5px;}
+.pill{display:inline-block; background:var(--surface-2); border:1px solid var(--border); border-radius:999px; padding:3px 10px; font-size:11.5px; color:var(--muted);}
+.toast{position:fixed; bottom:calc(18px + env(safe-area-inset-bottom,0px)); right:50%; transform:translateX(50%); background:#1c1c1a; color:#fff; padding:10px 18px; border-radius:999px; font-size:13px; z-index:100; opacity:0; transition:.25s; pointer-events:none;}
+.toast.show{opacity:1;}
+.section-title{font-weight:700; font-size:14px; margin:16px 0 8px; color:var(--primary);}
+.swatch-row{display:flex; gap:8px; flex-wrap:wrap;}
+.swatch{width:30px;height:30px;border-radius:8px;border:2px solid transparent; cursor:pointer;}
+.swatch.sel{border-color:var(--text);}
+.tplPick{display:grid; grid-template-columns:repeat(4,1fr); gap:8px;}
+@media(max-width:520px){.tplPick{grid-template-columns:repeat(2,1fr);}}
+.tplPick div{border:2px solid var(--border); border-radius:10px; padding:8px 4px; text-align:center; font-size:11.5px; cursor:pointer;}
+.tplPick div.sel{box-shadow:0 0 0 3px var(--text); font-weight:700;}
+.modalWrap{position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:200; display:flex; align-items:flex-end; justify-content:center;}
+.modalWrap.center{align-items:center;}
+.modalBox{background:var(--surface); width:100%; max-width:640px; max-height:92vh; overflow:auto; border-radius:18px 18px 0 0; padding:16px;}
+.modalWrap.center .modalBox{border-radius:16px;}
+.modalHead{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;}
+.modalHead h3{margin:0; font-size:16px;}
+.closeX{background:none; border:none; font-size:20px; color:var(--muted); padding:4px;}
+#exportHolder{position:fixed; left:-99999px; top:0;}
+.previewWrap{overflow:auto; border:1px dashed var(--border); border-radius:10px; padding:10px; background:#e9e9e4;}
+.previewWrap.dark-shell{background:#0d0d0f;}
+
+/* ===== Printable card base ===== */
+.pcard{
+  width:780px; margin:0 auto; background:#fff; color:#111; position:relative; padding:34px 38px;
+  font-family:var(--pfont,"Noto Nastaliq Urdu"); overflow:hidden;
+}
+.pcard *{box-sizing:border-box;}
+.pcard.bold{font-weight:700;}
+.pcard .wm{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; z-index:0; overflow:hidden;}
+.pcard .wm span{font-size:70px; font-weight:800; white-space:nowrap; transform:rotate(-28deg);}
+.pcard .wm img{max-width:55%; max-height:55%; object-fit:contain;}
+.pcard > *:not(.wm){position:relative; z-index:1;}
+.pcard .head{text-align:center; margin-bottom:14px;}
+.pcard .head img.logo{width:64px; height:64px; object-fit:contain; margin-bottom:4px;}
+.pcard .head h2{margin:2px 0; font-size:26px;}
+.pcard .head .addr{font-size:12.5px; color:#444;}
+.pcard .head .doctitle{display:inline-block; margin-top:8px; padding:5px 22px; border-radius:999px; font-size:15px; font-weight:700; color:#fff;}
+.pcard .info{display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 18px; font-size:13px; margin:14px 0; padding:10px 12px; background:#f5f5f2; border-radius:8px;}
+.pcard .info b{font-weight:700;}
+.pcard table.marks{width:100%; border-collapse:collapse; font-size:13px; margin-top:6px;}
+.pcard table.marks th, .pcard table.marks td{padding:8px 6px; text-align:center;}
+.pcard table.marks.hmarks{table-layout:fixed;}
+.pcard table.marks.hmarks th, .pcard table.marks.hmarks td{font-size:11.5px; padding:7px 4px; word-break:break-word;}
+.pcard table.marks.hmarks th:first-child, .pcard table.marks.hmarks td:first-child{width:92px; background:#f5f5f2;}
+.pcard .summary{display:flex; justify-content:space-around; text-align:center; margin-top:16px; gap:8px; flex-wrap:wrap;}
+.pcard .summary div{background:#f5f5f2; border-radius:10px; padding:10px 16px; min-width:110px;}
+.pcard .summary .big{font-size:20px; font-weight:800; display:block;}
+.pcard .signs{display:flex; justify-content:space-between; margin-top:46px; font-size:12.5px;}
+.pcard .signs div{text-align:center; width:150px; border-top:1px solid #999; padding-top:5px;}
+.pcard .foot{text-align:center; margin-top:18px; font-size:10.5px; color:#777;}
+
+/* Template variants */
+.tpl-classic{border:10px double var(--secondary,#c9a227);}
+.tpl-classic .head .doctitle{background:var(--primary,#0e6b4f);}
+.tpl-royal{border:6px solid var(--secondary,#c9a227); box-shadow:inset 0 0 0 3px var(--primary,#0e6b4f);}
+.tpl-royal .head{background:linear-gradient(135deg,var(--primary,#0e6b4f),var(--primary-dark,#094a37)); color:#fff; margin:-34px -38px 16px; padding:26px 20px 20px; border-radius:0 0 40% 40%/0 0 22px 22px;}
+.tpl-royal .head .addr{color:#e8e8e8;}
+.tpl-royal .head .doctitle{background:var(--secondary,#c9a227); color:#1c1a08;}
+.tpl-modern{border:2px solid var(--border,#ddd);}
+.tpl-modern .head{border-bottom:4px solid var(--primary,#0e6b4f); padding-bottom:12px;}
+.tpl-modern .head .doctitle{background:#eef; color:var(--primary,#0e6b4f); border:1.5px solid var(--primary,#0e6b4f);}
+.tpl-elegant{border:1px solid var(--secondary,#c9a227); outline:1px solid var(--secondary,#c9a227); outline-offset:6px;}
+.tpl-elegant .head h2{font-size:28px; letter-spacing:.5px;}
+.tpl-elegant .head .doctitle{background:transparent; border:2px solid var(--secondary,#c9a227); color:var(--primary,#0e6b4f);}
+
+/* Certificate look (extra decorative, no marks table) */
+.cert .head h2{font-size:30px;}
+.cert .certline{text-align:center; font-size:15px; line-height:2.1; margin:22px 10px;}
+.cert .certline .sname{font-size:22px; font-weight:800; color:var(--primary,#0e6b4f); display:block; margin:6px 0;}
+
+/* Extra visual effects */
+.pcard.fx-shadow{box-shadow:0 10px 34px rgba(0,0,0,.22);}
+.pcard.fx-pattern{background-image:radial-gradient(rgba(0,0,0,.045) 1.4px, transparent 1.4px);background-size:16px 16px;}
+.pcard.fx-corners .corner{position:absolute; font-size:22px; z-index:2; opacity:.85;}
+.pcard.fx-corners .corner.tl{top:8px; right:8px;}
+.pcard.fx-corners .corner.tr{top:8px; left:8px;}
+.pcard.fx-corners .corner.bl{bottom:8px; right:8px;}
+.pcard.fx-corners .corner.br{bottom:8px; left:8px;}
+
+/* Border line-style utility, applied dynamically via inline style */
+
+@media print{
+  body *{visibility:hidden;}
+  #printArea, #printArea *{visibility:visible;}
+  #printArea{position:absolute; inset:0; width:100%; margin:0; padding:0;}
+  #printArea .pcard{page-break-after:always; width:100%; max-width:780px;}
+  .no-print{display:none!important;}
+}
+</style>
+<meta name="description" content="مدرسہ نتیجہ سسٹم — مدرسوں کے نتائج اور سرٹیفکیٹ کا مکمل نظام۔ ہر مدرسے کا اپنا الگ لاگ ان اور الگ ڈیٹا۔">
+<style>
+/* ===== DEMO gate styles ===== */
+#tenantbar{display:none;align-items:center;justify-content:space-between;gap:10px;background:#0e6b4f;color:#fff;padding:10px 16px;position:sticky;top:0;z-index:50}
+#tenantbar b{font-size:17px}
+#tenantbar small{opacity:.85;margin-inline-start:8px}
+#tenantbar button{background:#c9a227;color:#1c1c1a;border:0;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer}
+body:not(.locked) #tenantbar{display:flex}
+body.locked #app{display:none !important}
+#gate{display:none;min-height:100vh;align-items:flex-start;justify-content:center;padding:28px 14px;background:linear-gradient(180deg,#0e6b4f 0,#0e6b4f 220px,#f3f4f1 220px);box-sizing:border-box}
+body.locked #gate{display:flex}
+.gate-card{background:#fff;border-radius:16px;box-shadow:0 6px 30px rgba(0,0,0,.18);max-width:560px;width:100%;padding:26px 22px;box-sizing:border-box;text-align:center}
+.gate-logo{font-size:44px}
+.gate-card h1{margin:6px 0 4px;font-size:30px;color:#0e6b4f}
+.gate-sub{color:#6b6b64;margin:0 0 14px;line-height:1.9}
+.gate-features{text-align:right;line-height:2.1;margin:0 0 14px;padding:0 18px 0 0}
+.demo-code-box{background:#fdf6e3;border:1px dashed #c9a227;border-radius:10px;padding:10px;margin:0 0 14px;line-height:1.9}
+.gate-tabs{display:flex;gap:8px;margin-bottom:12px}
+.gate-tabs button{flex:1;padding:10px;border:1px solid #dcdcd4;background:#f8f8f6;border-radius:10px;font-weight:700;cursor:pointer;font-family:inherit;font-size:16px}
+.gate-tabs button.active{background:#0e6b4f;color:#fff;border-color:#0e6b4f}
+#gate input{width:100%;padding:11px 12px;margin:0 0 10px;border:1px solid #dcdcd4;border-radius:10px;font-size:16px;box-sizing:border-box;font-family:inherit}
+#gate .btn-main{width:100%;padding:12px;background:#0e6b4f;color:#fff;border:0;border-radius:10px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit}
+#gateMsg{min-height:24px;color:#b3261e;margin:6px 0}
+.gate-note{color:#6b6b64;font-size:14px;line-height:1.9}
+.gate-credit{font-weight:700;color:#0e6b4f}
+.gate-demo-note{color:#9a9a92;font-size:13px}
+</style>
+</head>
+<body>
+<script>(function(){try{if(!localStorage.getItem("madrasa_demo_session")){document.body.classList.add("locked");}}catch(e){document.body.classList.add("locked");}})();</script>
+<div id="tenantbar"><span>🕌 <b id="tenantName"></b><small>ڈیمو ورژن</small></span><button id="logoutBtn" type="button">لاگ آؤٹ</button></div>
+<div id="gate"><div class="gate-card">
+<div class="gate-logo">🕌</div>
+<h1>مدرسہ نتیجہ سسٹم</h1>
+<p class="gate-sub">مدرسے کے نتائج اور سرٹیفکیٹ کا مکمل نظام — ہر مدرسے کا اپنا الگ لاگ ان اور الگ ڈیٹا</p>
+<ul class="gate-features">
+<li>جماعتیں، طلبہ اور مضامین کا مکمل ریکارڈ</li>
+<li>نمبر، نتائج، گریڈ اور پوزیشن</li>
+<li>خوبصورت رزلٹ کارڈ اور سرٹیفکیٹ</li>
+<li>پرنٹ، PDF اور تصویر میں محفوظ کریں</li>
+<li>بیک اپ اور بحالی کی سہولت</li>
+<li>ہر مدرسے کا ڈیٹا دوسرے مدرسے سے بالکل الگ</li>
+</ul>
+<div class="demo-code-box">ڈیمو آزمانے کے لیے کوڈ: <b>DEMO-1234</b></div>
+<div class="gate-tabs"><button id="tabLogin" type="button" class="active">لاگ ان</button><button id="tabRegister" type="button">رجسٹر کریں</button></div>
+<form id="loginForm">
+<input id="loginName" type="text" placeholder="مدرسے کا نام" autocomplete="off">
+<input id="loginPass" type="password" placeholder="پاس ورڈ">
+<button class="btn-main" type="submit">لاگ ان</button>
+</form>
+<form id="registerForm" hidden>
+<input id="regName" type="text" placeholder="مدرسے کا نام" autocomplete="off">
+<input id="regCode" type="text" placeholder="رجسٹریشن کوڈ" autocomplete="off">
+<input id="regPass" type="password" placeholder="پاس ورڈ بنائیں (کم از کم 4 حرف)">
+<input id="regPass2" type="password" placeholder="پاس ورڈ دوبارہ لکھیں">
+<button class="btn-main" type="submit">رجسٹر کریں</button>
+</form>
+<div id="gateMsg"></div>
+<p class="gate-note">رجسٹریشن کوڈ فیس ادا کرنے پر دیا جاتا ہے۔ فیس اور رابطے کی تفصیل جلد یہاں شامل کی جائے گی۔</p>
+<p class="gate-credit">تیار کردہ: محمد طیب بلوچ</p>
+<p class="gate-demo-note">ڈیمو ورژن: ڈیٹا اسی براؤزر میں محفوظ ہوتا ہے۔</p>
+</div></div>
+<div class="app" id="app"></div>
+<div id="printArea"></div>
+<div id="exportHolder"></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* ===== DEMO: download helper + tenant isolation shim (runs before the app) ===== */
+window.__demoDownloads = async function(){
+  try{
+    if(window.claude && window.claude.use){
+      var d = await window.claude.use("downloads");
+      if(d) return d;
+    }
+  }catch(e){}
+  return { save: async function(opts){
+    var data = opts.data, filename = opts.filename || "download";
+    var blob = (data instanceof Blob) ? data : new Blob([typeof data === "string" ? data : JSON.stringify(data)], {type:"application/octet-stream"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 500);
+  }};
+};
+(function(){
+  var APP_KEY = "madrasa_result_system_v1", PREFIX = "madrasa_demo_data_", SESSION_KEY = "madrasa_demo_session";
+  var tid = null;
+  try{ tid = localStorage.getItem(SESSION_KEY); }catch(e){}
+  window.__demoTenantId = tid;
+  if(!tid) return;
+  var _get = Storage.prototype.getItem, _set = Storage.prototype.setItem, _rem = Storage.prototype.removeItem;
+  function map(k){ return (k === APP_KEY) ? PREFIX + tid : k; }
+  Storage.prototype.getItem = function(k){ return _get.call(this, map(k)); };
+  Storage.prototype.setItem = function(k, v){ return _set.call(this, map(k), v); };
+  Storage.prototype.removeItem = function(k){ return _rem.call(this, map(k)); };
+})();
+</script>
+<script>
+(function(){
+"use strict";
+
+/* ============ FONT LIST ============ */
+var FONTS = ["Noto Nastaliq Urdu","Noto Naskh Arabic","Noto Kufi Arabic","Noto Sans Arabic","Amiri","Amiri Quran",
+"Aref Ruqaa","Aref Ruqaa Ink","Cairo","Tajawal","Harmattan","Lateef","Scheherazade New","Reem Kufi","Reem Kufi Fun",
+"Reem Kufi Ink","Markazi Text","El Messiri","Jomhuria","Rakkas","Lalezar","Katibeh","Marhey","Mirza",
+"Baloo Bhaijaan 2","Gulzar","Mada","Changa","Almarai","Alexandria","Vibes","Qahiri","IBM Plex Sans Arabic","Readex Pro"];
+
+var TEMPLATES = [
+  {id:"classic", label:"کلاسیک (سبز/سنہری)"},
+  {id:"royal", label:"شاہی (رائل)"},
+  {id:"modern", label:"ماڈرن سادہ"},
+  {id:"elegant", label:"نفیس (ایلیگنٹ)"}
+];
+
+function tplThumbStyle(id){
+  var p = S.settings.primary, g = S.settings.secondary;
+  if(id==="classic") return "border:4px double "+g+";background:#fff;color:#222;";
+  if(id==="royal") return "background:linear-gradient(135deg,"+p+","+g+");color:#fff;border:2px solid "+g+";";
+  if(id==="modern") return "background:#fff;color:#222;border:1px solid #ddd;border-bottom:4px solid "+p+";";
+  if(id==="elegant") return "background:#fff;color:#222;outline:2px solid "+g+";outline-offset:3px;border:1px solid "+g+";";
+  return "";
+}
+
+var COLOR_PRESETS = ["#0e6b4f","#8a1f1f","#1f4e8a","#6b3fa0","#a05a1f","#1c1c1a","#0f766e","#9d174d"];
+var GOLD_PRESETS = ["#c9a227","#b08d57","#8c8c8c","#d4af37","#4a5568","#065f46"];
+
+/* ============ STATE ============ */
+var DEFAULT_STATE = {
+  settings:{
+    name:"میرا مدرسہ / اسلامک اکیڈمی", address:"مکمل پتہ یہاں درج کریں", phone:"",
+    principal:"مہتمم صاحب", logo:"", primary:"#0e6b4f", secondary:"#c9a227",
+    font:"Noto Nastaliq Urdu", fontColor:"#111111", bold:false, template:"classic",
+    watermark:false, watermarkType:"text", watermarkOpacity:0.10,
+    borderStyle:"solid", borderWidth:2, borderColor:"#0e6b4f", session:"2026-2027",
+    shadow:true, corners:false, pattern:false
+  },
+  classes:[], subjects:[], students:[], results:{},
+  gradeSystem:[
+    {id:"g1", from:90, to:100, grade:"ممتاز (A+)"},
+    {id:"g2", from:80, to:89, grade:"اول درجہ (A)"},
+    {id:"g3", from:70, to:79, grade:"دوم درجہ (B)"},
+    {id:"g4", from:60, to:69, grade:"سوم درجہ (C)"},
+    {id:"g5", from:50, to:59, grade:"چہارم درجہ (D)"},
+    {id:"g6", from:0, to:49, grade:"فیل (Fail)"}
+  ]
+};
+
+var S = null;
+function loadState(){
+  try{
+    var raw = localStorage.getItem("madrasa_result_system_v1");
+    if(raw){ S = JSON.parse(raw); }
+  }catch(e){}
+  if(!S){ S = JSON.parse(JSON.stringify(DEFAULT_STATE)); }
+  if(!S.results) S.results = {};
+  if(!S.gradeSystem) S.gradeSystem = DEFAULT_STATE.gradeSystem;
+}
+function saveState(){
+  try{ localStorage.setItem("madrasa_result_system_v1", JSON.stringify(S)); }catch(e){ toast("محفوظ کرنے میں مسئلہ پیش آیا"); }
+}
+function uid(){ return "id"+Math.random().toString(36).slice(2,10)+Date.now().toString(36); }
+
+/* ============ UI STATE ============ */
+var UI = { tab:"settings", marksClass:"", marksStudent:"", resultClass:"", resultStudent:"", resultMode:"card", modal:null };
+
+/* ============ TOAST ============ */
+var toastTimer;
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+}
+
+/* ============ HELPERS ============ */
+function esc(s){ return (s==null?"":String(s)).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function classSubjects(classId){ return S.subjects.filter(function(x){ return x.classId===classId; }); }
+function classStudents(classId){ return S.students.filter(function(x){ return x.classId===classId; }); }
+function getResult(studentId, subjectId){ var k=studentId+"__"+subjectId; return S.results[k]!=null ? S.results[k] : ""; }
+function setResult(studentId, subjectId, val){ var k=studentId+"__"+subjectId; if(val==="" || val==null){ delete S.results[k]; } else { S.results[k]=Number(val); } }
+function gradeFor(pct){
+  var rows = S.gradeSystem.slice().sort(function(a,b){ return b.from-a.from; });
+  for(var i=0;i<rows.length;i++){ if(pct>=rows[i].from && pct<=rows[i].to) return rows[i].grade; }
+  return "—";
+}
+function computeStudent(studentId, classId){
+  var subs = classSubjects(classId); var total=0, max=0, rows=[];
+  subs.forEach(function(sub){
+    var m = getResult(studentId, sub.id);
+    var obt = (m===""||m==null) ? 0 : Number(m);
+    max += Number(sub.maxMarks)||0;
+    total += obt;
+    rows.push({subject:sub, obtained:(m===""||m==null)?null:obt});
+  });
+  var pct = max>0 ? (total/max*100) : 0;
+  return { rows:rows, total:total, max:max, pct:pct, grade: max>0?gradeFor(pct):"—" };
+}
+function borderCss(){
+  var st = S.settings;
+  return (st.borderWidth||2)+"px "+(st.borderStyle||"solid")+" "+(st.borderColor||"#0e6b4f");
+}
+function fxClasses(){
+  var s = S.settings;
+  return (s.shadow?" fx-shadow":"")+(s.corners?" fx-corners":"")+(s.pattern?" fx-pattern":"");
+}
+function cornersHtml(){
+  if(!S.settings.corners) return "";
+  return '<span class="corner tl">✦</span><span class="corner tr">✦</span><span class="corner bl">✦</span><span class="corner br">✦</span>';
+}
+
+/* ============ RENDER ROOT ============ */
+function render(){
+  document.documentElement.style.setProperty("--primary", S.settings.primary);
+  document.documentElement.style.setProperty("--secondary", S.settings.secondary);
+  var app = document.getElementById("app");
+  app.innerHTML = topbarHtml() + tabsHtml() + tabContentHtml();
+  wireGlobalEvents();
+}
+function topbarHtml(){
+  var s = S.settings;
+  return '<div class="topbar">'+
+    (s.logo? '<img src="'+s.logo+'">' : '<div style="font-size:26px">🕌</div>')+
+    '<div class="brand"><h1>'+esc(s.name)+'</h1><small>مدرسہ نتیجہ اور سرٹیفکیٹ سسٹم</small></div>'+
+  '</div>';
+}
+function tabsHtml(){
+  var tabs = [
+    ["settings","⚙️ ترتیبات"], ["classes","🏷️ جماعتیں"], ["subjects","📚 کتابیں/مضامین"],
+    ["students","🧑‍🎓 طلباء"], ["marks","✍️ نمبرات"], ["result","🏆 نتیجہ / سرٹیفکیٹ"],
+    ["grades","📊 گریڈ سسٹم"], ["backup","💾 بیک اپ"]
+  ];
+  return '<div class="tabs">' + tabs.map(function(t){
+    return '<button class="tab-btn '+(UI.tab===t[0]?"active":"")+'" data-tab="'+t[0]+'">'+t[1]+'</button>';
+  }).join("") + '</div>';
+}
+function tabContentHtml(){
+  switch(UI.tab){
+    case "settings": return settingsTab();
+    case "classes": return classesTab();
+    case "subjects": return subjectsTab();
+    case "students": return studentsTab();
+    case "marks": return marksTab();
+    case "result": return resultTab();
+    case "grades": return gradesTab();
+    case "backup": return backupTab();
+  }
+  return "";
+}
+
+/* ============ SETTINGS TAB ============ */
+function settingsTab(){
+  var s = S.settings;
+  return '<div class="card">'+
+    '<h2>مدرسہ کی بنیادی معلومات</h2><div class="sub">لوگو، نام اور رابطہ کی تفصیلات</div>'+
+    '<div class="grid">'+
+      field("name","مدرسہ / ادارے کا نام", s.name)+
+      field("principal","مہتمم / پرنسپل کا نام", s.principal)+
+      field("phone","فون نمبر", s.phone)+
+      field("session","تعلیمی سیشن", s.session)+
+    '</div>'+
+    '<div class="field"><label>پتہ</label><textarea data-set="address" rows="2">'+esc(s.address)+'</textarea></div>'+
+    '<div class="field"><label>لوگو (تصویر)</label><div class="row">'+
+      (s.logo? '<img src="'+s.logo+'" style="width:52px;height:52px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">':'')+
+      '<input type="file" id="logoInput" accept="image/*">'+
+      (s.logo? '<button class="btn secondary sm" id="rmLogo">لوگو ہٹائیں</button>':'')+
+    '</div></div>'+
+  '</div>'+
+
+  '<div class="card"><h2>رنگ تھیم (لوگو کلرز)</h2><div class="sub">مرکزی اور سنہری رنگ منتخب کریں</div>'+
+    '<div class="section-title">مرکزی رنگ</div><div class="swatch-row">'+
+      COLOR_PRESETS.map(function(c){ return '<div class="swatch '+(s.primary===c?"sel":"")+'" style="background:'+c+'" data-primary="'+c+'"></div>'; }).join("")+
+      '<input type="color" data-set="primary" value="'+s.primary+'" style="width:34px;height:30px;border:none;background:none;">'+
+    '</div>'+
+    '<div class="section-title">سنہری/ثانوی رنگ</div><div class="swatch-row">'+
+      GOLD_PRESETS.map(function(c){ return '<div class="swatch '+(s.secondary===c?"sel":"")+'" style="background:'+c+'" data-secondary="'+c+'"></div>'; }).join("")+
+      '<input type="color" data-set="secondary" value="'+s.secondary+'" style="width:34px;height:30px;border:none;background:none;">'+
+    '</div>'+
+  '</div>'+
+
+  '<div class="card"><h2>فونٹ سیٹنگ</h2><div class="sub">اردو/عربی فونٹ، بولڈ اور رنگ نتیجہ کارڈ پر لاگو ہوں گے</div>'+
+    '<div class="grid">'+
+      selectField("font","فونٹ منتخب کریں", FONTS.map(function(f){return [f,f];}), s.font)+
+      '<div class="field"><label>تحریر کا رنگ</label><input type="color" data-set="fontColor" value="'+s.fontColor+'"></div>'+
+    '</div>'+
+    '<label class="row" style="font-size:13px;gap:6px;"><input type="checkbox" data-setbool="bold" '+(s.bold?"checked":"")+'> بولڈ (موٹی) تحریر</label>'+
+    '<div style="margin-top:10px;padding:14px;border:1px solid var(--border);border-radius:10px;font-family:\''+s.font+'\';font-weight:'+(s.bold?700:400)+';color:'+s.fontColor+';font-size:20px;text-align:center;">'+esc(s.name)+' — نمونہ تحریر</div>'+
+  '</div>'+
+
+  '<div class="card"><h2>سرٹیفکیٹ / نتیجہ کارڈ ٹمپلیٹ</h2><div class="sub">ڈیزائن منتخب کریں — رنگ اور فونٹ بدلنے سے یہ نمونے بھی فوراً بدلیں گے</div>'+
+    '<div class="tplPick">'+ TEMPLATES.map(function(t){ return '<div class="'+(s.template===t.id?"sel":"")+'" style="'+tplThumbStyle(t.id)+";font-family:'"+s.font+"';font-weight:"+(s.bold?700:400)+';padding-top:20px;padding-bottom:20px;" data-tpl="'+t.id+'">'+t.label+'</div>'; }).join("") +'</div>'+
+  '</div>'+
+
+  '<div class="card"><h2>ایفیکٹس</h2><div class="sub">نتیجہ کارڈ پر اضافی بصری اثرات</div>'+
+    '<label class="row" style="font-size:13px;gap:6px;margin-bottom:8px;"><input type="checkbox" data-setbool="shadow" '+(s.shadow?"checked":"")+'> سایہ (Shadow) اثر</label><br>'+
+    '<label class="row" style="font-size:13px;gap:6px;margin-bottom:8px;"><input type="checkbox" data-setbool="corners" '+(s.corners?"checked":"")+'> کونوں پر زیور (Decorative Corners)</label><br>'+
+    '<label class="row" style="font-size:13px;gap:6px;"><input type="checkbox" data-setbool="pattern" '+(s.pattern?"checked":"")+'> ہلکا پس منظر پیٹرن (Background Pattern)</label>'+
+  '</div>'+
+
+  '<div class="card"><h2>واٹر مارک سسٹم</h2><div class="sub">پس منظر میں ہلکا نشان (تصویر چوری/جعلسازی سے بچاؤ)</div>'+
+    '<label class="row" style="font-size:13px;gap:6px;"><input type="checkbox" data-setbool="watermark" '+(s.watermark?"checked":"")+'> واٹر مارک فعال کریں</label>'+
+    '<div class="grid" style="margin-top:8px;">'+
+      selectField("watermarkType","واٹر مارک قسم", [["text","تحریر (مدرسہ کا نام)"],["logo","لوگو"]], s.watermarkType)+
+      '<div class="field"><label>شفافیت (Opacity): '+Math.round(s.watermarkOpacity*100)+'%</label><input type="range" min="0.03" max="0.35" step="0.01" data-setnum="watermarkOpacity" value="'+s.watermarkOpacity+'"></div>'+
+    '</div>'+
+  '</div>'+
+
+  '<div class="card"><h2>ٹیبل لکیریں سسٹم</h2><div class="sub">نمبرات کے خانوں کی لائنوں کا انداز</div>'+
+    '<div class="grid">'+
+      selectField("borderStyle","لائن کا انداز", [["solid","سادہ (Solid)"],["double","ڈبل"],["dashed","ڈیشڈ"],["dotted","نقطے"]], s.borderStyle)+
+      selectField("borderWidth","موٹائی", [[1,"باریک"],[2,"درمیانہ"],[4,"موٹی"]], s.borderWidth)+
+    '</div>'+
+    '<div class="field"><label>لائن کا رنگ</label><input type="color" data-set="borderColor" value="'+s.borderColor+'"></div>'+
+  '</div>'+
+
+  '<div class="card"><h2>زندہ پیش نظارہ (Live Preview)</h2><div class="sub">اوپر کی ہر تبدیلی یہاں فوراً دکھیں گی — یہ صرف نمونہ ہے، اصل طالب علم کا نتیجہ "نتیجہ / سرٹیفکیٹ" ٹیب میں دیکھیں</div>'+
+    '<div class="previewWrap"><div style="transform:scale(0.6);transform-origin:top right;width:780px;">'+renderSampleCardHtml()+'</div></div>'+
+  '</div>';
+}
+function field(key,label,val){
+  return '<div class="field"><label>'+label+'</label><input type="text" data-set="'+key+'" value="'+esc(val)+'"></div>';
+}
+function selectField(key,label,opts,val){
+  return '<div class="field"><label>'+label+'</label><select data-set="'+key+'">'+
+    opts.map(function(o){ return '<option value="'+o[0]+'" '+(String(val)===String(o[0])?"selected":"")+'>'+o[1]+'</option>'; }).join("")+
+  '</select></div>';
+}
+
+/* ============ CLASSES TAB ============ */
+function classesTab(){
+  return '<div class="card"><h2>جماعتیں شامل کریں</h2><div class="sub">مثلاً: ناظرہ، حفظ، درجہ اول تا دہم وغیرہ</div>'+
+    '<div class="row"><input type="text" id="newClassName" placeholder="جماعت کا نام" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)">'+
+    '<button class="btn" id="addClassBtn">شامل کریں</button></div></div>'+
+    '<div class="card"><h2>موجودہ جماعتیں ('+S.classes.length+')</h2>'+
+    (S.classes.length===0? '<div class="empty">ابھی کوئی جماعت شامل نہیں کی گئی</div>' :
+      S.classes.map(function(c){
+        return '<div class="list-row"><div class="name">'+esc(c.name)+'</div>'+
+          '<span class="meta">'+classStudents(c.id).length+' طلباء · '+classSubjects(c.id).length+' مضامین</span>'+
+          '<button class="btn danger sm" data-delclass="'+c.id+'">حذف</button></div>';
+      }).join(""))+
+    '</div>';
+}
+
+/* ============ SUBJECTS TAB ============ */
+function subjectsTab(){
+  var opts = S.classes.map(function(c){ return '<option value="'+c.id+'" '+(UI.subjClass===c.id?"selected":"")+'>'+esc(c.name)+'</option>'; }).join("");
+  if(!UI.subjClass && S.classes[0]) UI.subjClass = S.classes[0].id;
+  var subs = UI.subjClass ? classSubjects(UI.subjClass) : [];
+  return '<div class="card"><h2>کتابیں / مضامین</h2><div class="sub">پہلے جماعت منتخب کریں پھر اس کی کتابیں شامل کریں</div>'+
+    (S.classes.length===0? '<div class="empty">پہلے "جماعتیں" ٹیب میں کم از کم ایک جماعت شامل کریں</div>' :
+    '<div class="field"><label>جماعت</label><select id="subjClassSel">'+opts+'</select></div>'+
+    '<div class="grid">'+
+      '<div class="field"><label>مضمون / کتاب کا نام</label><input type="text" id="newSubjName" placeholder="مثلاً قرآن مجید، اردو، عربی"></div>'+
+      '<div class="field"><label>کل نمبر</label><input type="number" id="newSubjMax" value="100" min="1"></div>'+
+    '</div>'+
+    '<button class="btn" id="addSubjBtn">شامل کریں</button>'+
+    '<div class="section-title">'+(S.classes.find(function(c){return c.id===UI.subjClass;})||{}).name+' کے مضامین ('+subs.length+')</div>'+
+    (subs.length===0? '<div class="empty">کوئی مضمون شامل نہیں</div>' :
+      subs.map(function(sub){
+        return '<div class="list-row"><div class="name">'+esc(sub.name)+'</div><span class="pill">کل نمبر: '+sub.maxMarks+'</span>'+
+          '<button class="btn danger sm" data-delsubj="'+sub.id+'">حذف</button></div>';
+      }).join(""))
+    )+
+  '</div>';
+}
+
+/* ============ STUDENTS TAB ============ */
+function studentsTab(){
+  var opts = S.classes.map(function(c){ return '<option value="'+c.id+'">'+esc(c.name)+'</option>'; }).join("");
+  if(!UI.stuClass && S.classes[0]) UI.stuClass = S.classes[0].id;
+  var list = UI.stuClass ? classStudents(UI.stuClass) : [];
+  return '<div class="card"><h2>طالب علم شامل کریں</h2>'+
+    (S.classes.length===0? '<div class="empty">پہلے "جماعتیں" ٹیب میں جماعت شامل کریں</div>' :
+    '<div class="grid">'+
+      '<div class="field"><label>جماعت</label><select id="stuClassSel">'+opts.replace('value="'+UI.stuClass+'"','value="'+UI.stuClass+'" selected')+'</select></div>'+
+      '<div class="field"><label>رول نمبر</label><input type="text" id="newStuRoll" placeholder="مثلاً 101"></div>'+
+      '<div class="field"><label>طالب علم کا نام</label><input type="text" id="newStuName" placeholder="پورا نام"></div>'+
+      '<div class="field"><label>والد کا نام</label><input type="text" id="newStuFather" placeholder="والد کا نام"></div>'+
+    '</div>'+
+    '<button class="btn" id="addStuBtn">شامل کریں</button>'+
+    '<div class="section-title">طلباء کی فہرست ('+list.length+')</div>'+
+    (list.length===0? '<div class="empty">اس جماعت میں کوئی طالب علم شامل نہیں</div>' :
+      list.map(function(st){
+        return '<div class="list-row"><div class="name">'+esc(st.name)+'</div>'+
+          '<span class="meta">رول: '+esc(st.roll)+' · والد: '+esc(st.father||"—")+'</span>'+
+          '<button class="btn danger sm" data-delstu="'+st.id+'">حذف</button></div>';
+      }).join(""))
+    )+
+  '</div>';
+}
+
+/* ============ MARKS TAB ============ */
+function marksTab(){
+  var copts = S.classes.map(function(c){ return '<option value="'+c.id+'">'+esc(c.name)+'</option>'; }).join("");
+  if(!UI.marksClass && S.classes[0]) UI.marksClass = S.classes[0].id;
+  var students = UI.marksClass ? classStudents(UI.marksClass) : [];
+  var sopts = students.map(function(s){ return '<option value="'+s.id+'">'+esc(s.name)+' (رول '+esc(s.roll)+')</option>'; }).join("");
+  if(!UI.marksStudent || !students.find(function(s){return s.id===UI.marksStudent;})) UI.marksStudent = students[0]? students[0].id : "";
+  var subs = UI.marksClass ? classSubjects(UI.marksClass) : [];
+  var html = '<div class="card"><h2>نمبرات درج کریں</h2>'+
+    (S.classes.length===0? '<div class="empty">پہلے جماعت شامل کریں</div>' :
+    '<div class="grid">'+
+      '<div class="field"><label>جماعت</label><select id="marksClassSel">'+copts.replace('value="'+UI.marksClass+'"','value="'+UI.marksClass+'" selected')+'</select></div>'+
+      '<div class="field"><label>طالب علم</label><select id="marksStuSel">'+(sopts||"")+'</select></div>'+
+    '</div>');
+  if(UI.marksClass && students.length===0) html += '<div class="empty">اس جماعت میں کوئی طالب علم نہیں</div>';
+  if(UI.marksClass && subs.length===0) html += '<div class="empty">اس جماعت میں کوئی مضمون شامل نہیں</div>';
+  if(UI.marksStudent && subs.length>0){
+    html += '<div style="overflow-x:auto;"><table style="margin-top:12px;table-layout:fixed;min-width:'+(120+subs.length*110)+'px;">'+
+      '<tr><th style="width:110px;">مضمون</th>'+subs.map(function(sub){ return '<th>'+esc(sub.name)+'</th>'; }).join("")+'</tr>'+
+      '<tr><td style="font-weight:700;background:var(--surface-2);">کل نمبر</td>'+subs.map(function(sub){ return '<td>'+sub.maxMarks+'</td>'; }).join("")+'</tr>'+
+      '<tr><td style="font-weight:700;background:var(--surface-2);">حاصل کردہ نمبر</td>'+subs.map(function(sub){
+        var v = getResult(UI.marksStudent, sub.id);
+        return '<td><input type="number" min="0" max="'+sub.maxMarks+'" data-mark-subj="'+sub.id+'" value="'+(v===""?"":v)+'" style="width:100%;padding:6px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);text-align:center"></td>';
+      }).join("")+'</tr>'+
+    '</table></div>'+
+    '<div class="row" style="margin-top:12px;"><button class="btn" id="saveMarksBtn">نمبرات محفوظ کریں</button></div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+/* ============ RESULT / CERTIFICATE TAB ============ */
+function resultTab(){
+  var copts = S.classes.map(function(c){ return '<option value="'+c.id+'">'+esc(c.name)+'</option>'; }).join("");
+  if(!UI.resultClass && S.classes[0]) UI.resultClass = S.classes[0].id;
+  var students = UI.resultClass ? classStudents(UI.resultClass) : [];
+  var sopts = students.map(function(s){ return '<option value="'+s.id+'">'+esc(s.name)+' (رول '+esc(s.roll)+')</option>'; }).join("");
+  if(!UI.resultStudent || !students.find(function(s){return s.id===UI.resultStudent;})) UI.resultStudent = students[0]? students[0].id : "";
+
+  var html = '<div class="card"><h2>نتیجہ کارڈ / سرٹیفکیٹ</h2><div class="sub">طالب علم منتخب کر کے پرنٹ یا محفوظ کریں</div>'+
+    (S.classes.length===0? '<div class="empty">پہلے جماعت اور طلباء شامل کریں</div>' :
+    '<div class="grid">'+
+      '<div class="field"><label>جماعت</label><select id="resClassSel">'+copts.replace('value="'+UI.resultClass+'"','value="'+UI.resultClass+'" selected')+'</select></div>'+
+      '<div class="field"><label>طالب علم</label><select id="resStuSel">'+(sopts||"")+'</select></div>'+
+    '</div>'+
+    '<div class="row" style="margin:6px 0 14px;">'+
+      '<button class="btn '+(UI.resultMode==="card"?"":"secondary")+' sm" data-resmode="card">📄 نتیجہ کارڈ</button>'+
+      '<button class="btn '+(UI.resultMode==="certificate"?"":"secondary")+' sm" data-resmode="certificate">🎖️ سند / سرٹیفکیٹ</button>'+
+      '<button class="btn '+(UI.resultMode==="sheet"?"":"secondary")+' sm" data-resmode="sheet">📋 جماعتی تفصیلی شیٹ</button>'+
+    '</div>'
+    )+
+  '</div>';
+
+  if(UI.resultClass && students.length>0){
+    var previewHtml, isSheet = (UI.resultMode==="sheet");
+    if(isSheet){
+      previewHtml = renderSheetHtml(UI.resultClass);
+    } else if(UI.resultMode==="certificate"){
+      previewHtml = renderCertificateHtml(UI.resultStudent);
+    } else {
+      previewHtml = renderCardHtml(UI.resultStudent);
+    }
+    html += '<div class="card"><h2>پیش نظارہ (Preview)</h2>'+
+      '<div class="previewWrap" style="transform-origin:top center;"><div style="transform:scale(0.72);transform-origin:top right;width:780px;">'+previewHtml+'</div></div>'+
+      '<div class="row" style="margin-top:14px;">'+
+        '<button class="btn" id="btnPrint">🖨️ پرنٹ کریں</button>'+
+        '<button class="btn gold" id="btnPdf">⬇️ PDF محفوظ کریں</button>'+
+        '<button class="btn secondary" id="btnImg">🖼️ تصویر (Image) محفوظ کریں</button>'+
+      '</div>'+
+    '</div>';
+  }
+  return html;
+}
+
+function watermarkHtml(){
+  var s = S.settings;
+  if(!s.watermark) return "";
+  if(s.watermarkType==="logo" && s.logo){ return '<div class="wm" style="opacity:'+s.watermarkOpacity+'"><img src="'+s.logo+'"></div>'; }
+  return '<div class="wm" style="opacity:'+s.watermarkOpacity+';color:'+s.primary+'"><span>'+esc(s.name)+'</span></div>';
+}
+function cardOuterStyle(){
+  var s = S.settings;
+  return 'font-family:\''+s.font+'\';color:'+s.fontColor+';'+(s.bold?'font-weight:700;':'');
+}
+function headHtml(doctitle){
+  var s = S.settings;
+  return '<div class="head">'+
+    (s.logo? '<img class="logo" src="'+s.logo+'">' : '')+
+    '<h2>'+esc(s.name)+'</h2>'+
+    '<div class="addr">'+esc(s.address)+(s.phone? ' — '+esc(s.phone):'')+'</div>'+
+    '<div class="doctitle">'+doctitle+' — سیشن '+esc(s.session)+'</div>'+
+  '</div>';
+}
+function horizontalMarksTableHtml(items){
+  var bcss = borderCss();
+  var head = '<tr><th style="border:'+bcss+'">مضمون</th>'+items.map(function(it){ return '<th style="border:'+bcss+'">'+esc(it.name)+'</th>'; }).join("")+'</tr>';
+  var rowMax = '<tr><td style="border:'+bcss+';font-weight:700;">کل نمبر</td>'+items.map(function(it){ return '<td style="border:'+bcss+'">'+it.max+'</td>'; }).join("")+'</tr>';
+  var rowObt = '<tr><td style="border:'+bcss+';font-weight:700;">حاصل کردہ</td>'+items.map(function(it){ return '<td style="border:'+bcss+'">'+(it.obtained==null?"—":it.obtained)+'</td>'; }).join("")+'</tr>';
+  var rowGrade = '<tr><td style="border:'+bcss+';font-weight:700;">گریڈ</td>'+items.map(function(it){ var g = it.obtained==null?"—":gradeFor(it.obtained/(it.max||1)*100); return '<td style="border:'+bcss+'">'+g+'</td>'; }).join("")+'</tr>';
+  return '<div style="overflow-x:auto;"><table class="marks hmarks">'+head+rowMax+rowObt+rowGrade+'</table></div>';
+}
+function renderCardHtml(studentId){
+  var s = S.settings;
+  var st = S.students.find(function(x){return x.id===studentId;});
+  if(!st) return '<div class="empty">طالب علم منتخب کریں</div>';
+  var cls = S.classes.find(function(c){return c.id===st.classId;});
+  var res = computeStudent(studentId, st.classId);
+  var items = res.rows.map(function(r){ return {name:r.subject.name, max:r.subject.maxMarks, obtained:r.obtained}; });
+  return '<div class="pcard tpl-'+s.template+fxClasses()+'" style="'+cardOuterStyle()+'">'+
+    watermarkHtml()+cornersHtml()+
+    headHtml("نتیجہ کارڈ")+
+    '<div class="info">'+
+      '<div><b>نام:</b> '+esc(st.name)+'</div>'+
+      '<div><b>ولدیت:</b> '+esc(st.father||"—")+'</div>'+
+      '<div><b>رول نمبر:</b> '+esc(st.roll)+'</div>'+
+      '<div><b>جماعت:</b> '+(cls?esc(cls.name):"—")+'</div>'+
+      '<div><b>تاریخ:</b> '+new Date().toLocaleDateString("ur-PK")+'</div>'+
+    '</div>'+
+    horizontalMarksTableHtml(items)+
+    '<div class="summary">'+
+      '<div><span class="big">'+res.total+' / '+res.max+'</span>کل نمبر</div>'+
+      '<div><span class="big">'+res.pct.toFixed(1)+'%</span>فیصد</div>'+
+      '<div><span class="big">'+res.grade+'</span>گریڈ</div>'+
+    '</div>'+
+    '<div class="signs"><div>ناظم / استاذ</div><div>'+esc(s.principal)+'</div></div>'+
+    '<div class="foot">یہ نتیجہ کارڈ کمپیوٹرائزڈ مدرسہ نتیجہ سسٹم سے تیار کیا گیا ہے</div>'+
+  '</div>';
+}
+function renderCertificateHtml(studentId){
+  var s = S.settings;
+  var st = S.students.find(function(x){return x.id===studentId;});
+  if(!st) return '<div class="empty">طالب علم منتخب کریں</div>';
+  var cls = S.classes.find(function(c){return c.id===st.classId;});
+  var res = computeStudent(studentId, st.classId);
+  return '<div class="pcard cert tpl-'+s.template+fxClasses()+'" style="'+cardOuterStyle()+'">'+
+    watermarkHtml()+cornersHtml()+
+    headHtml("سند")+
+    '<div class="certline">یہ سند اس بات کی گواہی دیتی ہے کہ طالب علم<span class="sname">'+esc(st.name)+'</span>'+
+      'ولد '+esc(st.father||"—")+'، رول نمبر '+esc(st.roll)+'، جماعت '+(cls?esc(cls.name):"—")+' نے سیشن '+esc(s.session)+' میں '+
+      (res.max>0? ('حاصل کردہ '+res.pct.toFixed(1)+'% نمبروں کے ساتھ درجہ "'+res.grade+'"') : 'کامیابی')+' کے ساتھ امتحان مکمل کیا۔'+
+      '<br>ادارہ اس کامیابی پر مبارکباد پیش کرتا ہے اور نیک مستقبل کی دعا گو ہے۔'+
+    '</div>'+
+    '<div class="signs"><div>ناظم / استاذ</div><div>'+esc(s.principal)+'</div></div>'+
+    '<div class="foot">تاریخ اجراء: '+new Date().toLocaleDateString("ur-PK")+'</div>'+
+  '</div>';
+}
+function renderSheetHtml(classId){
+  var s = S.settings;
+  var cls = S.classes.find(function(c){return c.id===classId;});
+  var subs = classSubjects(classId);
+  var students = classStudents(classId);
+  var bcss = borderCss();
+  var thead = '<tr><th style="border:'+bcss+'">رول</th><th style="border:'+bcss+'">نام</th>'+
+    subs.map(function(sub){ return '<th style="border:'+bcss+'">'+esc(sub.name)+'<br><small>('+sub.maxMarks+')</small></th>'; }).join("")+
+    '<th style="border:'+bcss+'">مجموعہ</th><th style="border:'+bcss+'">فیصد</th><th style="border:'+bcss+'">گریڈ</th></tr>';
+  var rows = students.map(function(st){
+    var res = computeStudent(st.id, classId);
+    return '<tr><td style="border:'+bcss+'">'+esc(st.roll)+'</td><td style="border:'+bcss+'">'+esc(st.name)+'</td>'+
+      res.rows.map(function(r){ return '<td style="border:'+bcss+'">'+(r.obtained==null?"—":r.obtained)+'</td>'; }).join("")+
+      '<td style="border:'+bcss+'">'+res.total+'/'+res.max+'</td><td style="border:'+bcss+'">'+res.pct.toFixed(1)+'%</td><td style="border:'+bcss+'">'+res.grade+'</td></tr>';
+  }).join("");
+  return '<div class="pcard tpl-'+s.template+fxClasses()+'" style="'+cardOuterStyle()+';width:auto;min-width:780px;">'+
+    watermarkHtml()+cornersHtml()+
+    headHtml("جماعتی تفصیلی نتیجہ شیٹ")+
+    '<div class="info"><div><b>جماعت:</b> '+(cls?esc(cls.name):"—")+'</div><div><b>کل طلباء:</b> '+students.length+'</div><div><b>تاریخ:</b> '+new Date().toLocaleDateString("ur-PK")+'</div></div>'+
+    (students.length===0? '<div class="empty">اس جماعت میں کوئی طالب علم نہیں</div>' : '<table class="marks">'+thead+rows+'</table>')+
+    '<div class="foot">کمپیوٹرائزڈ مدرسہ نتیجہ سسٹم</div>'+
+  '</div>';
+}
+
+function renderSampleCardHtml(){
+  var s = S.settings;
+  var subs = [["قرآن مجید (ناظرہ)",100,92],["حدیث شریف",100,85],["عربی زبان",100,78],["اردو",100,88],["فقہ",100,81]];
+  var total=0,max=0;
+  var items = subs.map(function(r){ total+=r[2]; max+=r[1]; return {name:r[0], max:r[1], obtained:r[2]}; });
+  var pct = total/max*100;
+  return '<div class="pcard tpl-'+s.template+fxClasses()+'" style="'+cardOuterStyle()+'">'+
+    watermarkHtml()+cornersHtml()+
+    headHtml("نتیجہ کارڈ (نمونہ)")+
+    '<div class="info">'+
+      '<div><b>نام:</b> نمونہ طالب علم</div>'+
+      '<div><b>ولدیت:</b> نمونہ والد</div>'+
+      '<div><b>رول نمبر:</b> 01</div>'+
+      '<div><b>جماعت:</b> نمونہ جماعت</div>'+
+      '<div><b>تاریخ:</b> '+new Date().toLocaleDateString("ur-PK")+'</div>'+
+    '</div>'+
+    horizontalMarksTableHtml(items)+
+    '<div class="summary">'+
+      '<div><span class="big">'+total+' / '+max+'</span>کل نمبر</div>'+
+      '<div><span class="big">'+pct.toFixed(1)+'%</span>فیصد</div>'+
+      '<div><span class="big">'+gradeFor(pct)+'</span>گریڈ</div>'+
+    '</div>'+
+    '<div class="signs"><div>ناظم / استاذ</div><div>'+esc(s.principal)+'</div></div>'+
+    '<div class="foot">یہ ایک نمونہ پیش نظارہ ہے — اصل نتیجہ "نتیجہ / سرٹیفکیٹ" ٹیب میں دیکھیں</div>'+
+  '</div>';
+}
+
+/* ============ GRADES TAB ============ */
+function gradesTab(){
+  var rows = S.gradeSystem.slice().sort(function(a,b){return b.from-a.from;});
+  return '<div class="card"><h2>گریڈ سسٹم (قابلِ تبدیلی)</h2><div class="sub">فیصد کی حد اور گریڈ کا نام ترتیب دیں</div>'+
+    '<table><tr><th>سے (%)</th><th>تا (%)</th><th>گریڈ کا نام</th><th></th></tr>'+
+    rows.map(function(g){
+      return '<tr><td><input type="number" data-gfrom="'+g.id+'" value="'+g.from+'" style="width:60px;text-align:center;border-radius:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)"></td>'+
+        '<td><input type="number" data-gto="'+g.id+'" value="'+g.to+'" style="width:60px;text-align:center;border-radius:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)"></td>'+
+        '<td><input type="text" data-gname="'+g.id+'" value="'+esc(g.grade)+'" style="width:140px;text-align:center;border-radius:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)"></td>'+
+        '<td><button class="btn danger sm" data-delgrade="'+g.id+'">✕</button></td></tr>';
+    }).join("")+
+    '</table>'+
+    '<div class="row" style="margin-top:12px;"><button class="btn secondary sm" id="addGradeBtn">+ نئی سطر شامل کریں</button>'+
+    '<button class="btn" id="saveGradesBtn">تبدیلیاں محفوظ کریں</button></div>'+
+  '</div>';
+}
+
+/* ============ BACKUP TAB ============ */
+function backupTab(){
+  return '<div class="card"><h2>ڈیٹا بیک اپ</h2><div class="sub">تمام معلومات (طلباء، نمبرات، ترتیبات) ایک فائل میں محفوظ کریں</div>'+
+    '<div class="row"><button class="btn" id="exportBackupBtn">⬇️ بیک اپ فائل ڈاؤن لوڈ کریں</button></div>'+
+  '</div>'+
+  '<div class="card"><h2>بیک اپ بحال کریں (Restore)</h2><div class="sub">پرانی بیک اپ فائل منتخب کریں — موجودہ ڈیٹا اوور رائٹ ہو جائے گا</div>'+
+    '<input type="file" id="importBackupInput" accept="application/json">'+
+  '</div>'+
+  '<div class="card"><h2>خلاصہ اعداد و شمار</h2>'+
+    '<div class="row">'+
+      '<span class="pill">جماعتیں: '+S.classes.length+'</span>'+
+      '<span class="pill">مضامین: '+S.subjects.length+'</span>'+
+      '<span class="pill">طلباء: '+S.students.length+'</span>'+
+    '</div>'+
+  '</div>';
+}
+
+/* ============ EVENTS ============ */
+function wireGlobalEvents(){
+  var app = document.getElementById("app");
+  app.querySelectorAll("[data-tab]").forEach(function(b){
+    b.onclick = function(){ UI.tab = b.getAttribute("data-tab"); render(); };
+  });
+
+  /* settings: text/select/textarea bindings */
+  app.querySelectorAll("[data-set]").forEach(function(el){
+    el.onchange = function(){ S.settings[el.getAttribute("data-set")] = el.value; saveState(); render(); };
+  });
+  app.querySelectorAll("[data-setbool]").forEach(function(el){
+    el.onchange = function(){ S.settings[el.getAttribute("data-setbool")] = el.checked; saveState(); render(); };
+  });
+  app.querySelectorAll("[data-setnum]").forEach(function(el){
+    el.oninput = function(){ S.settings[el.getAttribute("data-setnum")] = Number(el.value); };
+    el.onchange = function(){ S.settings[el.getAttribute("data-setnum")] = Number(el.value); saveState(); render(); };
+  });
+  app.querySelectorAll("[data-primary]").forEach(function(el){ el.onclick=function(){ S.settings.primary=el.getAttribute("data-primary"); saveState(); render(); }; });
+  app.querySelectorAll("[data-secondary]").forEach(function(el){ el.onclick=function(){ S.settings.secondary=el.getAttribute("data-secondary"); saveState(); render(); }; });
+  app.querySelectorAll("[data-tpl]").forEach(function(el){ el.onclick=function(){ S.settings.template=el.getAttribute("data-tpl"); saveState(); render(); }; });
+
+  var logoInput = document.getElementById("logoInput");
+  if(logoInput) logoInput.onchange = function(){
+    var f = logoInput.files[0]; if(!f) return;
+    var r = new FileReader();
+    r.onload = function(){ S.settings.logo = r.result; saveState(); render(); toast("لوگو شامل ہو گیا"); };
+    r.readAsDataURL(f);
+  };
+  var rmLogo = document.getElementById("rmLogo");
+  if(rmLogo) rmLogo.onclick = function(){ S.settings.logo=""; saveState(); render(); };
+
+  /* classes */
+  var addClassBtn = document.getElementById("addClassBtn");
+  if(addClassBtn) addClassBtn.onclick = function(){
+    var inp = document.getElementById("newClassName");
+    var name = inp.value.trim();
+    if(!name){ toast("جماعت کا نام درج کریں"); return; }
+    S.classes.push({id:uid(), name:name}); saveState(); render(); toast("جماعت شامل ہو گئی");
+  };
+  app.querySelectorAll("[data-delclass]").forEach(function(el){
+    el.onclick = function(){
+      var id = el.getAttribute("data-delclass");
+      if(!confirm("کیا واقعی یہ جماعت اور اس سے منسلک تمام ڈیٹا حذف کرنا چاہتے ہیں؟")) return;
+      S.classes = S.classes.filter(function(c){return c.id!==id;});
+      var subIds = S.subjects.filter(function(s){return s.classId===id;}).map(function(s){return s.id;});
+      S.subjects = S.subjects.filter(function(s){return s.classId!==id;});
+      var stuIds = S.students.filter(function(s){return s.classId===id;}).map(function(s){return s.id;});
+      S.students = S.students.filter(function(s){return s.classId!==id;});
+      Object.keys(S.results).forEach(function(k){
+        var parts = k.split("__");
+        if(stuIds.indexOf(parts[0])>-1 || subIds.indexOf(parts[1])>-1) delete S.results[k];
+      });
+      saveState(); render();
+    };
+  });
+
+  /* subjects */
+  var subjClassSel = document.getElementById("subjClassSel");
+  if(subjClassSel) subjClassSel.onchange = function(){ UI.subjClass = subjClassSel.value; render(); };
+  var addSubjBtn = document.getElementById("addSubjBtn");
+  if(addSubjBtn) addSubjBtn.onclick = function(){
+    var name = document.getElementById("newSubjName").value.trim();
+    var max = Number(document.getElementById("newSubjMax").value)||100;
+    if(!name){ toast("مضمون کا نام درج کریں"); return; }
+    S.subjects.push({id:uid(), classId:UI.subjClass, name:name, maxMarks:max}); saveState(); render(); toast("مضمون شامل ہو گیا");
+  };
+  app.querySelectorAll("[data-delsubj]").forEach(function(el){
+    el.onclick = function(){
+      var id = el.getAttribute("data-delsubj");
+      if(!confirm("یہ مضمون حذف کریں؟")) return;
+      S.subjects = S.subjects.filter(function(s){return s.id!==id;});
+      Object.keys(S.results).forEach(function(k){ if(k.split("__")[1]===id) delete S.results[k]; });
+      saveState(); render();
+    };
+  });
+
+  /* students */
+  var stuClassSel = document.getElementById("stuClassSel");
+  if(stuClassSel) stuClassSel.onchange = function(){ UI.stuClass = stuClassSel.value; render(); };
+  var addStuBtn = document.getElementById("addStuBtn");
+  if(addStuBtn) addStuBtn.onclick = function(){
+    var roll = document.getElementById("newStuRoll").value.trim();
+    var name = document.getElementById("newStuName").value.trim();
+    var father = document.getElementById("newStuFather").value.trim();
+    if(!name){ toast("طالب علم کا نام درج کریں"); return; }
+    S.students.push({id:uid(), classId:UI.stuClass, roll:roll, name:name, father:father}); saveState(); render(); toast("طالب علم شامل ہو گیا");
+  };
+  app.querySelectorAll("[data-delstu]").forEach(function(el){
+    el.onclick = function(){
+      var id = el.getAttribute("data-delstu");
+      if(!confirm("اس طالب علم کا ریکارڈ حذف کریں؟")) return;
+      S.students = S.students.filter(function(s){return s.id!==id;});
+      Object.keys(S.results).forEach(function(k){ if(k.split("__")[0]===id) delete S.results[k]; });
+      saveState(); render();
+    };
+  });
+
+  /* marks */
+  var marksClassSel = document.getElementById("marksClassSel");
+  if(marksClassSel) marksClassSel.onchange = function(){ UI.marksClass = marksClassSel.value; UI.marksStudent=""; render(); };
+  var marksStuSel = document.getElementById("marksStuSel");
+  if(marksStuSel) marksStuSel.onchange = function(){ UI.marksStudent = marksStuSel.value; render(); };
+  var saveMarksBtn = document.getElementById("saveMarksBtn");
+  if(saveMarksBtn) saveMarksBtn.onclick = function(){
+    app.querySelectorAll("[data-mark-subj]").forEach(function(el){
+      setResult(UI.marksStudent, el.getAttribute("data-mark-subj"), el.value);
+    });
+    saveState(); toast("نمبرات محفوظ ہو گئے"); render();
+  };
+
+  /* result tab */
+  var resClassSel = document.getElementById("resClassSel");
+  if(resClassSel) resClassSel.onchange = function(){ UI.resultClass = resClassSel.value; UI.resultStudent=""; render(); };
+  var resStuSel = document.getElementById("resStuSel");
+  if(resStuSel) resStuSel.onchange = function(){ UI.resultStudent = resStuSel.value; render(); };
+  app.querySelectorAll("[data-resmode]").forEach(function(el){
+    el.onclick = function(){ UI.resultMode = el.getAttribute("data-resmode"); render(); };
+  });
+  var btnPrint = document.getElementById("btnPrint");
+  if(btnPrint) btnPrint.onclick = doPrint;
+  var btnPdf = document.getElementById("btnPdf");
+  if(btnPdf) btnPdf.onclick = doPdf;
+  var btnImg = document.getElementById("btnImg");
+  if(btnImg) btnImg.onclick = doImage;
+
+  /* grades */
+  app.querySelectorAll("[data-gfrom]").forEach(function(el){ el.onchange=function(){ var g=S.gradeSystem.find(function(x){return x.id===el.getAttribute("data-gfrom");}); if(g) g.from=Number(el.value); }; });
+  app.querySelectorAll("[data-gto]").forEach(function(el){ el.onchange=function(){ var g=S.gradeSystem.find(function(x){return x.id===el.getAttribute("data-gto");}); if(g) g.to=Number(el.value); }; });
+  app.querySelectorAll("[data-gname]").forEach(function(el){ el.onchange=function(){ var g=S.gradeSystem.find(function(x){return x.id===el.getAttribute("data-gname");}); if(g) g.grade=el.value; }; });
+  app.querySelectorAll("[data-delgrade]").forEach(function(el){ el.onclick=function(){ S.gradeSystem = S.gradeSystem.filter(function(g){return g.id!==el.getAttribute("data-delgrade");}); saveState(); render(); }; });
+  var addGradeBtn = document.getElementById("addGradeBtn");
+  if(addGradeBtn) addGradeBtn.onclick = function(){ S.gradeSystem.push({id:uid(), from:0, to:0, grade:"نیا گریڈ"}); render(); };
+  var saveGradesBtn = document.getElementById("saveGradesBtn");
+  if(saveGradesBtn) saveGradesBtn.onclick = function(){ saveState(); toast("گریڈ سسٹم محفوظ ہو گیا"); render(); };
+
+  /* backup */
+  var exportBackupBtn = document.getElementById("exportBackupBtn");
+  if(exportBackupBtn) exportBackupBtn.onclick = doExportBackup;
+  var importBackupInput = document.getElementById("importBackupInput");
+  if(importBackupInput) importBackupInput.onchange = function(){
+    var f = importBackupInput.files[0]; if(!f) return;
+    var r = new FileReader();
+    r.onload = function(){
+      try{
+        var data = JSON.parse(r.result);
+        if(!data.settings || !data.classes){ toast("فائل درست نہیں"); return; }
+        if(!confirm("موجودہ ڈیٹا اوور رائٹ ہو جائے گا۔ جاری رکھیں؟")) return;
+        S = data; if(!S.results) S.results={}; if(!S.gradeSystem) S.gradeSystem = DEFAULT_STATE.gradeSystem;
+        saveState(); render(); toast("بیک اپ بحال ہو گیا");
+      }catch(e){ toast("فائل پڑھنے میں مسئلہ"); }
+    };
+    r.readAsText(f);
+  };
+}
+
+/* ============ PRINT / EXPORT ============ */
+function currentPreviewHtml(){
+  if(UI.resultMode==="sheet") return renderSheetHtml(UI.resultClass);
+  if(UI.resultMode==="certificate") return renderCertificateHtml(UI.resultStudent);
+  return renderCardHtml(UI.resultStudent);
+}
+function fileBaseName(){
+  if(UI.resultMode==="sheet"){ var c=S.classes.find(function(x){return x.id===UI.resultClass;}); return (c?c.name:"class")+"-result-sheet"; }
+  var st = S.students.find(function(x){return x.id===UI.resultStudent;});
+  return (st?st.name:"student") + (UI.resultMode==="certificate"?"-certificate":"-result");
+}
+function doPrint(){
+  document.getElementById("printArea").innerHTML = currentPreviewHtml();
+  setTimeout(function(){ window.print(); }, 60);
+}
+function withRenderedCanvas(cb){
+  var holder = document.getElementById("exportHolder");
+  holder.innerHTML = currentPreviewHtml();
+  setTimeout(function(){
+    var target = holder.querySelector(".pcard");
+    if(!target || typeof html2canvas === "undefined"){ toast("ایکسپورٹ فیچر لوڈ نہیں ہو سکا"); return; }
+    html2canvas(target, {scale:2, backgroundColor:"#ffffff", useCORS:true}).then(cb).catch(function(){ toast("تصویر بنانے میں مسئلہ پیش آیا"); });
+  }, 120);
+}
+function doImage(){
+  withRenderedCanvas(function(canvas){
+    canvas.toBlob(async function(blob){
+      try{
+        var downloads = await __demoDownloads();
+        if(!downloads){ toast("یہ فیچر اس ویو میں دستیاب نہیں، براہ کرم پرنٹ کا آپشن استعمال کریں"); return; }
+        await downloads.save({filename: fileBaseName()+".png", data: blob});
+        toast("تصویر محفوظ ہو گئی");
+      }catch(e){ toast("محفوظ نہیں ہو سکا"); }
+    }, "image/png");
+  });
+}
+function doPdf(){
+  withRenderedCanvas(async function(canvas){
+    try{
+      if(!window.jspdf){ toast("PDF فیچر لوڈ نہیں ہو سکا، پرنٹ استعمال کریں"); return; }
+      var jsPDFCtor = window.jspdf.jsPDF;
+      var imgData = canvas.toDataURL("image/png");
+      var pxW = canvas.width, pxH = canvas.height;
+      var pdf = new jsPDFCtor({orientation: pxH>pxW?"portrait":"landscape", unit:"pt", format:"a4"});
+      var pageW = pdf.internal.pageSize.getWidth(), pageH = pdf.internal.pageSize.getHeight();
+      var ratio = Math.min((pageW-40)/pxW, (pageH-40)/pxH);
+      var w = pxW*ratio, h = pxH*ratio;
+      pdf.addImage(imgData, "PNG", (pageW-w)/2, (pageH-h)/2, w, h);
+      var blob = pdf.output("blob");
+      var downloads = await __demoDownloads();
+      if(!downloads){ toast("یہ فیچر اس ویو میں دستیاب نہیں، براہ کرم پرنٹ کا آپشن استعمال کریں"); return; }
+      await downloads.save({filename: fileBaseName()+".pdf", data: blob});
+      toast("PDF محفوظ ہو گئی");
+    }catch(e){ toast("PDF بنانے میں مسئلہ پیش آیا"); }
+  });
+}
+async function doExportBackup(){
+  try{
+    var json = JSON.stringify(S, null, 2);
+    var downloads = await __demoDownloads();
+    if(!downloads){ toast("یہ فیچر اس ویو میں دستیاب نہیں"); return; }
+    await downloads.save({filename:"madrasa-backup-"+new Date().toISOString().slice(0,10)+".json", data: json});
+    toast("بیک اپ محفوظ ہو گیا");
+  }catch(e){ toast("بیک اپ محفوظ نہیں ہو سکا"); }
+}
+
+/* ============ INIT ============ */
+loadState();
+render();
+})();
+</script>
+<script>
+/* ===== DEMO: gate logic — login / code registration / per-madrasa isolation ===== */
+(function(){
+"use strict";
+var TENANTS_KEY = "madrasa_demo_tenants_v1";
+var SESSION_KEY = "madrasa_demo_session";
+var DATA_PREFIX = "madrasa_demo_data_";
+var DEMO_CODES = ["DEMO-1234"];
+
+function hashStr(s){
+  var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for(var i = 0; i < s.length; i++){
+    var ch = s.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0).toString(16) + (h1 >>> 0).toString(16);
+}
+function normName(s){ return String(s || "").trim().replace(/\s+/g, " "); }
+function loadTenants(){
+  try{ var t = JSON.parse(localStorage.getItem(TENANTS_KEY) || "[]"); return Array.isArray(t) ? t : []; }
+  catch(e){ return []; }
+}
+function saveTenants(t){ try{ localStorage.setItem(TENANTS_KEY, JSON.stringify(t)); }catch(e){} }
+function uid(){ return "id" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
+
+var DEMO_DEFAULT_STATE = {
+  settings:{
+    name:"", address:"مکمل پتہ یہاں درج کریں", phone:"",
+    principal:"مہتمم صاحب", logo:"", primary:"#0e6b4f", secondary:"#c9a227",
+    font:"Noto Nastaliq Urdu", fontColor:"#111111", bold:false, template:"classic",
+    watermark:false, watermarkType:"text", watermarkOpacity:0.10,
+    borderStyle:"solid", borderWidth:2, borderColor:"#0e6b4f", session:"2026-2027",
+    shadow:true, corners:false, pattern:false
+  },
+  classes:[], subjects:[], students:[], results:{},
+  gradeSystem:[
+    {id:"g1", from:90, to:100, grade:"ممتاز (A+)"},
+    {id:"g2", from:80, to:89, grade:"اول درجہ (A)"},
+    {id:"g3", from:70, to:79, grade:"دوم درجہ (B)"},
+    {id:"g4", from:60, to:69, grade:"سوم درجہ (C)"},
+    {id:"g5", from:50, to:59, grade:"چہارم درجہ (D)"},
+    {id:"g6", from:0, to:49, grade:"فیل (Fail)"}
+  ]
+};
+
+var msgEl = document.getElementById("gateMsg");
+function msg(t){ msgEl.textContent = t || ""; }
+
+var sessionId = null;
+try{ sessionId = localStorage.getItem(SESSION_KEY); }catch(e){}
+var tenants = loadTenants();
+var me = null;
+if(sessionId){
+  for(var i = 0; i < tenants.length; i++){ if(tenants[i].id === sessionId){ me = tenants[i]; break; } }
+}
+if(me){
+  document.body.classList.remove("locked");
+  document.getElementById("tenantName").textContent = me.name;
+  document.getElementById("logoutBtn").onclick = function(){
+    try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+    location.reload();
+  };
+} else {
+  document.body.classList.add("locked");
+  try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+  var tabLogin = document.getElementById("tabLogin");
+  var tabRegister = document.getElementById("tabRegister");
+  var loginForm = document.getElementById("loginForm");
+  var registerForm = document.getElementById("registerForm");
+  tabLogin.onclick = function(){
+    tabLogin.classList.add("active"); tabRegister.classList.remove("active");
+    loginForm.hidden = false; registerForm.hidden = true; msg("");
+  };
+  tabRegister.onclick = function(){
+    tabRegister.classList.add("active"); tabLogin.classList.remove("active");
+    registerForm.hidden = false; loginForm.hidden = true; msg("");
+  };
+  loginForm.onsubmit = function(ev){
+    ev.preventDefault();
+    var name = normName(document.getElementById("loginName").value);
+    var pass = document.getElementById("loginPass").value;
+    if(!name || !pass){ msg("مدرسے کا نام اور پاس ورڈ دونوں لکھیں۔"); return; }
+    var found = null;
+    for(var j = 0; j < tenants.length; j++){
+      if(tenants[j].norm === name.toLowerCase()){ found = tenants[j]; break; }
+    }
+    if(!found){ msg("اس نام سے کوئی مدرسہ رجسٹر نہیں ہے۔ پہلے رجسٹر کریں۔"); return; }
+    if(found.passHash !== hashStr(found.norm + "::" + pass)){ msg("پاس ورڈ درست نہیں ہے۔"); return; }
+    try{ localStorage.setItem(SESSION_KEY, found.id); }catch(e){}
+    location.reload();
+  };
+  registerForm.onsubmit = function(ev){
+    ev.preventDefault();
+    var name = normName(document.getElementById("regName").value);
+    var code = normName(document.getElementById("regCode").value).toUpperCase();
+    var pass = document.getElementById("regPass").value;
+    var pass2 = document.getElementById("regPass2").value;
+    if(!name){ msg("مدرسے کا نام لکھیں۔"); return; }
+    if(DEMO_CODES.indexOf(code) === -1){ msg("رجسٹریشن کوڈ درست نہیں ہے۔"); return; }
+    if(!pass || pass.length < 4){ msg("پاس ورڈ کم از کم 4 حرف کا بنائیں۔"); return; }
+    if(pass !== pass2){ msg("دونوں پاس ورڈ ایک جیسے نہیں ہیں۔"); return; }
+    for(var k = 0; k < tenants.length; k++){
+      if(tenants[k].norm === name.toLowerCase()){ msg("اس نام سے مدرسہ پہلے سے رجسٹر ہے۔ لاگ ان کریں۔"); return; }
+    }
+    var t = { id: uid(), name: name, norm: name.toLowerCase(), passHash: hashStr(name.toLowerCase() + "::" + pass), createdAt: new Date().toISOString() };
+    tenants.push(t);
+    saveTenants(tenants);
+    var seed = JSON.parse(JSON.stringify(DEMO_DEFAULT_STATE));
+    seed.settings.name = name;
+    try{
+      if(!localStorage.getItem(DATA_PREFIX + t.id)){
+        localStorage.setItem(DATA_PREFIX + t.id, JSON.stringify(seed));
+      }
+      localStorage.setItem(SESSION_KEY, t.id);
+    }catch(e){}
+    location.reload();
+  };
+}
+})();
+</script>
+</body>
+</html>
